@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#070a12" />
+  <title>NEON//ARENA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game" aria-label="NEON//ARENA oyun alanı"></canvas>
+
+    <div id="vignette"></div>
+    <div id="scanlines"></div>
+
+    <header class="hud top-hud">
+      <div class="brand"><span>NEON</span><b>//</b>ARENA</div>
+      <div class="hud-center">
+        <div class="wave-label">WAVE <span id="waveText">1</span></div>
+        <div class="wave-bar"><i id="waveFill"></i></div>
+      </div>
+      <div class="scorebox"><span>SCORE</span><strong id="scoreText">000000</strong></div>
+    </header>
+
+    <div class="hud left-hud">
+      <div class="stat-card">
+        <div class="stat-head"><span>CORE</span><span id="hpText">100 / 100</span></div>
+        <div class="meter"><i id="hpFill"></i></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-head"><span>SHIELD</span><span id="shieldText">60 / 60</span></div>
+        <div class="meter shield"><i id="shieldFill"></i></div>
+      </div>
+    </div>
+
+    <div class="hud right-hud">
+      <div class="chip"><span>COMBO</span><b id="comboText">x1</b></div>
+      <div class="chip"><span>WAVE XP</span><b id="xpText">0%</b></div>
+    </div>
+
+    <div id="reticle"></div>
+    <div id="mobileHint">Yatay oynayın • Sol: hareket • Sağ: nişan + ateş</div>
+
+    <div id="joystickLeft" class="joystick"><div class="stick"></div></div>
+    <div id="joystickRight" class="joystick"><div class="stick"></div></div>
+    <button id="dashButton" class="mobile-action">DASH</button>
+    <button id="pulseButton" class="mobile-action">PULSE</button>
+
+    <div id="overlay" class="overlay visible">
+      <div class="panel intro">
+        <div class="eyebrow">TACTICAL DIGITAL ARENA</div>
+        <h1>NEON<span>//</span>ARENA</h1>
+        <p>Refleks. Pozisyon. Tempo.<br />Dalga dalga gelen makineleri temizle ve en yüksek skoru kovala.</p>
+        <div class="controls-grid">
+          <div><b>WASD / OKLAR</b><span>Hareket</span></div>
+          <div><b>FARE</b><span>Nişan & ateş</span></div>
+          <div><b>SPACE</b><span>Dash</span></div>
+          <div><b>Q</b><span>Pulse</span></div>
+        </div>
+        <button id="startBtn" class="primary">ARENA'YA GİR</button>
+        <div class="tiny">Telefon: yatay tut • joystick kullan</div>
+      </div>
+    </div>
+
+    <div id="upgradeOverlay" class="overlay">
+      <div class="panel upgrade-panel">
+        <div class="eyebrow">WAVE CLEARED</div>
+        <h2>LOADOUT SEÇ</h2>
+        <p class="sub">Bir yükseltme seç ve bir sonraki dalgaya geç.</p>
+        <div id="upgradeCards" class="upgrade-cards"></div>
+      </div>
+    </div>
+
+    <div id="gameOverOverlay" class="overlay">
+      <div class="panel intro gameover">
+        <div class="eyebrow">SYSTEM OFFLINE</div>
+        <h2>ARENA BİTTİ</h2>
+        <div class="final-score" id="finalScore">000000</div>
+        <div class="results"><span>WAVE <b id="finalWave">1</b></span><span>MAX COMBO <b id="finalCombo">x1</b></span></div>
+        <button id="restartBtn" class="primary">TEKRAR OYNA</button>
+        <div class="tiny">İpucu: Dash'i sadece kaçmak için değil, ateş açısını değiştirmek için de kullan.</div>
+      </div>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
